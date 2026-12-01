@@ -5,132 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Snake — Browser Edition</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      background-color: #0d0d12;
-      color: #f3f4f6;
-      font-family: "Consolas", "Courier New", monospace;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 16px;
-      user-select: none;
-    }
-    .game-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    canvas {
-      background-color: #121218;
-      border: 2px solid #282838;
-      border-radius: 8px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      max-width: 640px;
-    }
-    button {
-      background: #1e1e2a;
-      color: #f3f4f6;
-      border: 1px solid #334155;
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    button:hover {
-      background: #2b2b3c;
-      border-color: #34d399;
-    }
-    button.primary {
-      background: #10b981;
-      color: #0b1116;
-      font-weight: bold;
-      border-color: #34d399;
-    }
-    button.primary:hover {
-      background: #34d399;
-    }
-    .hint {
-      color: #9ca3af;
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .game-wrapper { width: min(100%, 640px); }
-    canvas { width: min(640px, calc(100vw - 32px)); height: auto; aspect-ratio: 4 / 3; touch-action: none; }
-    .mobile-console { display: none; width: min(100%, 360px); margin: 8px auto 0; padding: 14px; border: 1px solid #334155; border-radius: 14px; background: #151522; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
-    .mobile-console .console-title { color: #9ca3af; font-size: 11px; letter-spacing: .16em; text-align: center; margin-bottom: 10px; }
-    .dpad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 54px); gap: 7px; justify-content: center; }
-    .dpad button, .mobile-actions button { min-height: 48px; font-size: 22px; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; }
-    .dpad [data-dir="up"] { grid-column: 2; grid-row: 1; }
-    .dpad [data-dir="left"] { grid-column: 1; grid-row: 2; }
-    .dpad [data-dir="down"] { grid-column: 2; grid-row: 2; }
-    .dpad [data-dir="right"] { grid-column: 3; grid-row: 2; }
-    .mobile-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
-    .mobile-actions button { flex: 1; font-size: 13px; }
-    @media (max-width: 700px), (pointer: coarse) {
-      body { justify-content: flex-start; padding: max(10px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom)); min-height: 100svh; }
-      .game-wrapper { gap: 10px; }
-      .mobile-console { display: block; }
-      .controls-bar { gap: 6px; }
-      .controls-bar button { padding: 9px 10px; font-size: 11px; }
-      .hint { font-size: 11px; line-height: 1.5; }
-    }
-    @media (max-height: 720px) and (pointer: coarse) {
-      body { padding-top: 6px; }
-      .mobile-console { padding: 8px; margin-top: 2px; }
-      .dpad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 43px); gap: 5px; }
-      .dpad button, .mobile-actions button { min-height: 40px; }
-    }
+    *{box-sizing:border-box;margin:0;padding:0} :root{color-scheme:dark}
+    body{min-height:100vh;min-height:100svh;padding:24px 18px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at top,#171729 0%,#0d0d12 58%);color:#f3f4f6;font-family:Consolas,"Courier New",monospace;user-select:none;-webkit-user-select:none}
+    .game-wrapper{width:min(100%,820px);display:flex;flex-direction:column;align-items:center;gap:14px}
+    .page-heading{text-align:center;display:grid;gap:5px}.page-heading h1{color:#34d399;font-size:clamp(22px,4vw,30px);letter-spacing:.08em}.page-heading p{color:#9ca3af;font-size:12px;line-height:1.5}
+    .game-stage{width:min(100%,640px)} canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#121218;border:2px solid #343449;border-radius:12px;box-shadow:0 14px 38px rgba(0,0,0,.48);touch-action:none}
+    .controls-bar{width:min(100%,720px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    button{min-height:42px;padding:9px 13px;border:1px solid #3b3b52;border-radius:9px;background:#1c1c2b;color:#f3f4f6;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,background .12s ease,border-color .12s ease}
+    button:hover{background:#29293d;border-color:#34d399}button:active{transform:scale(.96);background:#303047}button:focus-visible{outline:3px solid #facc15;outline-offset:3px}
+    button.primary{background:#10b981;color:#07130f;border-color:#34d399;font-weight:800}button.primary:hover{background:#34d399}
+    .mobile-console{display:none;width:min(100%,420px);padding:15px;border:1px solid #38384f;border-radius:16px;background:linear-gradient(145deg,#1b1b2c,#12121e);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+    .console-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.console-heading strong{color:#e5e7eb;font-size:12px;letter-spacing:.08em}.console-heading span{color:#9ca3af;font-size:10px}
+    .console-layout{display:flex;align-items:center;justify-content:center;gap:clamp(18px,7vw,38px)}
+    .dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,54px);gap:7px;justify-content:center}
+    .dpad button{min-width:58px;min-height:54px;padding:0;border-radius:13px;background:#292940;border-color:#555571;color:#f8fafc;font-size:23px;font-weight:900;box-shadow:0 4px 0 #11111d}
+    .dpad button:active{box-shadow:0 1px 0 #11111d;transform:translateY(3px)}
+    .dpad [data-dir="up"]{grid-column:2;grid-row:1}.dpad [data-dir="left"]{grid-column:1;grid-row:2}.dpad [data-dir="down"]{grid-column:2;grid-row:2}.dpad [data-dir="right"]{grid-column:3;grid-row:2}
+    .console-actions{display:grid;gap:9px;min-width:100px}.console-actions button{min-height:45px;font-size:11px}.console-actions .pause-button{background:#263b50;border-color:#3b82a8}.console-actions .restart-button{background:#3b2c49;border-color:#8b5cf6}.console-actions .menu-button{background:#29293a}
+    .hint{max-width:760px;color:#9ca3af;font-size:11px;line-height:1.7;text-align:center}.hint strong{color:#d1d5db}
+    @media(max-width:700px),(pointer:coarse){body{align-items:flex-start;padding:max(10px,env(safe-area-inset-top)) 10px max(14px,env(safe-area-inset-bottom))}.game-wrapper{gap:11px}.page-heading{gap:3px}.page-heading p{font-size:10px}.game-stage{width:100%}canvas{border-radius:9px}.controls-bar{gap:6px}.controls-bar button{flex:1 1 calc(33.333% - 6px);min-width:0;min-height:42px;padding:8px 5px;font-size:10px}#btnStart{flex-basis:100%}.mobile-console{display:block}.console-layout{gap:18px}.hint{font-size:10px;padding:0 5px}}
+    @media(max-width:360px){.mobile-console{padding:11px 8px}.console-layout{gap:10px}.dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,49px);gap:6px}.dpad button{min-width:52px;min-height:49px}.console-actions{min-width:88px}.console-actions button{padding:7px 5px}}
+    @media(min-width:701px) and (min-height:850px){.game-wrapper{gap:17px}.page-heading h1{font-size:32px}}
+    @media(max-height:650px) and (pointer:coarse){body{padding-top:6px}.game-wrapper{gap:7px}.page-heading h1{font-size:19px}.page-heading p{display:none}.mobile-console{padding:8px 12px}.console-heading{margin-bottom:6px}.dpad{grid-template-rows:repeat(2,42px)}.dpad button{min-height:42px}.console-actions button{min-height:37px}}
   </style>
 </head>
 <body>
   <div class="game-wrapper">
+    <header class="page-heading"><h1>🐍 SNAKE ARCADE</h1><p>Pick your settings, press Play, and beat your best score.</p></header>
+    <div class="game-stage">
     <canvas id="gameCanvas" width="640" height="480"></canvas>
     <div class="controls-bar">
-      <button id="btnMode">[G] Mode</button>
-      <button id="btnDiff">[&larr;/&rarr;] Difficulty</button>
-      <button id="btnObs">[O] Obstacles</button>
-      <button id="btnWrap">[T] Portals</button>
-      <button id="btnSound">[M] Sound</button>
-      <button id="btnStart" class="primary">[Enter] Start / Restart</button>
+      <button id="btnMode" title="Change game mode">Mode · G</button>
+      <button id="btnDiff" title="Change difficulty">Difficulty · A / D</button>
+      <button id="btnObs" title="Toggle wall obstacles">Obstacles · O</button>
+      <button id="btnWrap" title="Toggle screen wrap">Portals · T</button>
+      <button id="btnSound" title="Toggle sound effects">Sound · M</button>
+      <button id="btnStart" class="primary">▶ PLAY / RESTART · ENTER</button>
     </div>
 
-    <section class="mobile-console" aria-label="Mobile game controls">
-      <p class="console-title">TOUCH CONSOLE · PLAYER 1</p>
-      <div class="dpad">
-        <button type="button" data-dir="up" aria-label="Move up">▲</button>
-        <button type="button" data-dir="left" aria-label="Move left">◀</button>
-        <button type="button" data-dir="down" aria-label="Move down">▼</button>
-        <button type="button" data-dir="right" aria-label="Move right">▶</button>
-      </div>
-      <div class="mobile-actions">
-        <button type="button" id="mobilePause">Ⅱ Pause</button>
-        <button type="button" id="mobileRestart">↻ Restart</button>
-        <button type="button" id="mobileMenu">⌂ Menu</button>
+    <section class="mobile-console" aria-label="Touch game controller">
+      <div class="console-heading"><strong>TOUCH CONTROLS</strong><span>Tap an arrow to move</span></div>
+      <div class="console-layout">
+        <div class="dpad" aria-label="Directional pad">
+          <button type="button" data-dir="up" aria-label="Move up">▲</button>
+          <button type="button" data-dir="left" aria-label="Move left">◀</button>
+          <button type="button" data-dir="down" aria-label="Move down">▼</button>
+          <button type="button" data-dir="right" aria-label="Move right">▶</button>
+        </div>
+        <div class="console-actions">
+          <button type="button" class="pause-button" id="mobilePause">Ⅱ PAUSE</button>
+          <button type="button" class="restart-button" id="mobileRestart">↻ RESTART</button>
+          <button type="button" class="menu-button" id="mobileMenu">⌂ MENU</button>
+        </div>
       </div>
     </section>
-    <p class="hint">
-      1P: WASD or Arrow Keys &nbsp;|&nbsp; 2P: P1 WASD vs P2 Arrows &nbsp;|&nbsp; P: Pause &nbsp;|&nbsp; Esc: Menu
-    </p>
+    <p class="hint"><strong>MOVE:</strong> WASD / Arrow keys · <strong>PAUSE:</strong> P or Space · <strong>RESTART:</strong> R or Enter · <strong>MENU:</strong> Esc<br><strong>SETTINGS:</strong> G mode · A/D difficulty · O obstacles · T portals · M sound. 2-player: P1 WASD, P2 arrows.</p>
   </div>
 
   <script>
@@ -550,7 +479,7 @@
       }
 
       if (state === "PAUSED") {
-        if (k === "p") {
+        if (k === "p" || k === " ") {
           if (goldenFood !== null) goldenExpiresAt += now - pauseStartedAt;
           state = "PLAYING";
           lastTickTime = now;
@@ -568,7 +497,7 @@
       }
 
       if (state === "PLAYING") {
-        if (k === "p") {
+        if (k === "p" || k === " ") {
           pauseStartedAt = now;
           state = "PAUSED";
           sfx.play("menu");
@@ -647,11 +576,12 @@
       });
     });
     document.getElementById("mobilePause").addEventListener("click", () => {
+      if (state === "MENU" || state === "GAME_OVER") return;
       if (state === "PLAYING") { pauseStartedAt = performance.now(); state = "PAUSED"; }
       else if (state === "PAUSED") { if (goldenFood !== null) goldenExpiresAt += performance.now() - pauseStartedAt; state = "PLAYING"; lastTickTime = performance.now(); }
     });
-    document.getElementById("mobileRestart").addEventListener("click", () => startGame());
-    document.getElementById("mobileMenu").addEventListener("click", () => { state = "MENU"; });
+    document.getElementById("mobileRestart").addEventListener("click", () => { sfx.play("menu"); startGame(); });
+    document.getElementById("mobileMenu").addEventListener("click", () => { state = "MENU"; sfx.play("menu"); });
     let swipeStart = null;
     canvas.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "touch") swipeStart = { x: event.clientX, y: event.clientY };
