@@ -73,6 +73,33 @@
       font-size: 13px;
       text-align: center;
     }
+
+    .game-wrapper { width: min(100%, 640px); }
+    canvas { width: min(640px, calc(100vw - 32px)); height: auto; aspect-ratio: 4 / 3; touch-action: none; }
+    .mobile-console { display: none; width: min(100%, 360px); margin: 8px auto 0; padding: 14px; border: 1px solid #334155; border-radius: 14px; background: #151522; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+    .mobile-console .console-title { color: #9ca3af; font-size: 11px; letter-spacing: .16em; text-align: center; margin-bottom: 10px; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 54px); gap: 7px; justify-content: center; }
+    .dpad button, .mobile-actions button { min-height: 48px; font-size: 22px; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .dpad [data-dir="up"] { grid-column: 2; grid-row: 1; }
+    .dpad [data-dir="left"] { grid-column: 1; grid-row: 2; }
+    .dpad [data-dir="down"] { grid-column: 2; grid-row: 2; }
+    .dpad [data-dir="right"] { grid-column: 3; grid-row: 2; }
+    .mobile-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+    .mobile-actions button { flex: 1; font-size: 13px; }
+    @media (max-width: 700px), (pointer: coarse) {
+      body { justify-content: flex-start; padding: max(10px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom)); min-height: 100svh; }
+      .game-wrapper { gap: 10px; }
+      .mobile-console { display: block; }
+      .controls-bar { gap: 6px; }
+      .controls-bar button { padding: 9px 10px; font-size: 11px; }
+      .hint { font-size: 11px; line-height: 1.5; }
+    }
+    @media (max-height: 720px) and (pointer: coarse) {
+      body { padding-top: 6px; }
+      .mobile-console { padding: 8px; margin-top: 2px; }
+      .dpad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 43px); gap: 5px; }
+      .dpad button, .mobile-actions button { min-height: 40px; }
+    }
   </style>
 </head>
 <body>
@@ -86,6 +113,21 @@
       <button id="btnSound">[M] Sound</button>
       <button id="btnStart" class="primary">[Enter] Start / Restart</button>
     </div>
+
+    <section class="mobile-console" aria-label="Mobile game controls">
+      <p class="console-title">TOUCH CONSOLE · PLAYER 1</p>
+      <div class="dpad">
+        <button type="button" data-dir="up" aria-label="Move up">▲</button>
+        <button type="button" data-dir="left" aria-label="Move left">◀</button>
+        <button type="button" data-dir="down" aria-label="Move down">▼</button>
+        <button type="button" data-dir="right" aria-label="Move right">▶</button>
+      </div>
+      <div class="mobile-actions">
+        <button type="button" id="mobilePause">Ⅱ Pause</button>
+        <button type="button" id="mobileRestart">↻ Restart</button>
+        <button type="button" id="mobileMenu">⌂ Menu</button>
+      </div>
+    </section>
     <p class="hint">
       1P: WASD or Arrow Keys &nbsp;|&nbsp; 2P: P1 WASD vs P2 Arrows &nbsp;|&nbsp; P: Pause &nbsp;|&nbsp; Esc: Menu
     </p>
@@ -581,6 +623,48 @@
       sfx.play("menu");
       startGame();
     };
+
+
+    // --- Mobile touch console ---
+    function setPlayerDirection(name) {
+      const dirs = {
+        up: { dx: 0, dy: -CELL_SIZE },
+        down: { dx: 0, dy: CELL_SIZE },
+        left: { dx: -CELL_SIZE, dy: 0 },
+        right: { dx: CELL_SIZE, dy: 0 },
+      };
+      const next = dirs[name];
+      if (!next) return;
+      if (state === "MENU") { startGame(); }
+      if (state !== "PLAYING") return;
+      if (next.dx === -p1Dir.dx && next.dy === -p1Dir.dy) return;
+      p1NextDir = next;
+    }
+    document.querySelectorAll(".dpad [data-dir]").forEach((button) => {
+      button.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        setPlayerDirection(button.dataset.dir);
+      });
+    });
+    document.getElementById("mobilePause").addEventListener("click", () => {
+      if (state === "PLAYING") { pauseStartedAt = performance.now(); state = "PAUSED"; }
+      else if (state === "PAUSED") { if (goldenFood !== null) goldenExpiresAt += performance.now() - pauseStartedAt; state = "PLAYING"; lastTickTime = performance.now(); }
+    });
+    document.getElementById("mobileRestart").addEventListener("click", () => startGame());
+    document.getElementById("mobileMenu").addEventListener("click", () => { state = "MENU"; });
+    let swipeStart = null;
+    canvas.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") swipeStart = { x: event.clientX, y: event.clientY };
+    }, { passive: true });
+    canvas.addEventListener("pointerup", (event) => {
+      if (!swipeStart || event.pointerType !== "touch") return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+      setPlayerDirection(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
+    }, { passive: true });
+    canvas.addEventListener("pointercancel", () => { swipeStart = null; });
 
     // --- Simulation Tick ---
     function update(now) {
