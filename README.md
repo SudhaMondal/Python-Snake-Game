@@ -45,6 +45,7 @@ Most beginner Snake tutorials stop at a green square eating a red square inside 
 ## 🕹️ What Users Can Do
 
 * **Play right away in any browser** via GitHub Pages—no setup or downloads required.
+* **Play on phones and tablets** with the on-screen touch console or swipe gestures; desktop keyboard controls remain available.
 * **Customize every match from the start menu** by mixing and matching difficulty (`Easy`, `Medium`, `Hard`), game mode, wall obstacles, and screen-wrap portals.
 * **Challenge a friend locally** on a single keyboard or benchmark their skills against the `Hard` AI bot.
 * **Download and hack on `snake.py` locally**—the entire game lives in one clean, readable Python file.
@@ -86,7 +87,7 @@ Most beginner Snake tutorials stop at a green square eating a red square inside 
 
 ## 🚀 Future Expansion
 
-* 📱 **Mobile Touch & Swipe Gestures:** Add swipe detection on the HTML5 canvas for smooth smartphone play.
+* 📱 **Mobile Touch Console:** Responsive on-screen D-pad, pause/restart/menu controls, and swipe gestures for smartphone play.
 * ⚡ **Power-Up Pickups:** Introduce temporary speed boosts, shield armor, or obstacle-breaching drills.
 * 🏆 **Global Leaderboard & Replay Ghost:** Save and race against a ghost replay of your personal best run.
 * 🎨 **Unlockable Snake Skins & Themes:** Add retro Game Boy, Cyberpunk, and Matrix color palettes.
