@@ -45,6 +45,7 @@ Most beginner Snake tutorials stop at a green square eating a red square inside 
 ## 🕹️ What Users Can Do
 
 * **Play right away in any browser** via GitHub Pages—no setup or downloads required.
+* **Play on phones and tablets** with a touch D-pad, swipe steering, and large pause/restart/menu controls.
 * **Play on phones and tablets** with the on-screen touch console or swipe gestures; desktop keyboard controls remain available.
 * **Customize every match from the start menu** by mixing and matching difficulty (`Easy`, `Medium`, `Hard`), game mode, wall obstacles, and screen-wrap portals.
 * **Challenge a friend locally** on a single keyboard or benchmark their skills against the `Hard` AI bot.
@@ -56,15 +57,17 @@ Most beginner Snake tutorials stop at a green square eating a red square inside 
 
 | Key | Action |
 | :--- | :--- |
-| `W` `A` `S` `D` | **Player 1 Movement** *(also Arrow Keys in `1P Solo` & `1P vs AI Bot`)* |
-| `Arrow Keys` | **Player 2 Movement** *(in `2P Local`)* / **Select Difficulty** *(in Menu)* |
-| `G` | Cycle Mode: `1P Solo` / `2P Local` / `1P vs AI Bot` *(Menu)* |
-| `O` | Toggle Interior Wall Obstacles *(Menu)* |
-| `T` | Toggle Screen-Wrap Portals *(Menu)* |
-| `M` | Mute / Unmute Synthesized Sound Effects |
-| `P` | Pause / Resume Game *(automatically pauses golden apple timers)* |
-| `Enter` / `Space` / `R` | Start or Restart Match |
-| `Esc` | Return to Main Menu / Quit |
+| WASD | Player 1 movement (also Arrow Keys in Solo / vs AI) |
+| Arrow Keys | Player 2 movement in 2P Local; also menu difficulty selection |
+| A / D | Previous / next difficulty in the menu |
+| G | Cycle game mode |
+| O | Toggle interior wall obstacles |
+| T | Toggle screen-wrap portals |
+| M | Mute / unmute sound effects |
+| P or Space | Pause / resume |
+| R | Restart immediately |
+| Enter | Start from menu / retry after game over |
+| Esc | Return to main menu |
 
 ---
 
