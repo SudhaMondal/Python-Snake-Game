@@ -60,7 +60,7 @@
         </div>
       </div>
     </section>
-    <p class="hint"><strong>MOVE:</strong> WASD / Arrow keys · <strong>PAUSE:</strong> P or Space · <strong>RESTART:</strong> R or Enter · <strong>MENU:</strong> Esc<br><strong>SETTINGS:</strong> G mode · A/D difficulty · O obstacles · T portals · M sound. 2-player: P1 WASD, P2 arrows.</p>
+    <p class="hint"><strong>MOVE:</strong> WASD / Arrow keys · <strong>PAUSE:</strong> P or Space · <strong>RESTART:</strong> R · <strong>MENU:</strong> Esc<br><strong>SETTINGS:</strong> G mode · A/D difficulty · O obstacles · T portals · M sound. 2-player: P1 WASD, P2 arrows.</p>
   </div>
 
   <script>
@@ -480,6 +480,7 @@
       }
 
       if (state === "PAUSED") {
+        if (k === "r") { startGame(); return; }
         if (k === "p" || k === " ") {
           if (goldenFood !== null) goldenExpiresAt += now - pauseStartedAt;
           state = "PLAYING";
@@ -498,6 +499,7 @@
       }
 
       if (state === "PLAYING") {
+        if (k === "r") { startGame(); return; }
         if (k === "p" || k === " ") {
           pauseStartedAt = now;
           state = "PAUSED";
@@ -908,7 +910,7 @@
           twoSnakeMode ? COLORS.golden : COLORS.food
         );
         drawCenteredText(
-          "Press R / SPACE to Retry  |  ESC for Menu",
+          "Press R / ENTER to Retry  |  ESC for Menu",
           WINDOW_HEIGHT / 2 + 24,
           "16px Consolas, monospace",
           COLORS.text
